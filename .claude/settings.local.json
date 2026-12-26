@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs -d '\\\\n' wc -l)",
+      "mcp__svelte__list-sections",
+      "mcp__svelte__get-documentation"
+    ]
+  }
+}

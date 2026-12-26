@@ -1,0 +1,15 @@
+services:
+  opencode:
+    image: openeuler/opencode:latest
+    container_name: opencode
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - ${HOME}/.config/opencode:/root/.config/opencode
+      - opencode-data:/root/.local/share/opencode
+    restart: 'no'
+
+volumes:
+  opencode-data:

@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Licence: /static/fonts/OFL.txt */
+@font-face {
+	font-family: 'Figtree';
+	font-style: normal;
+	font-weight: 300 900;
+	font-display: swap;
+	src: url('/fonts/figtree-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Anybody';
+	font-style: normal;
+	font-weight: 100 900;
+	font-stretch: 50% 150%;
+	font-display: swap;
+	src: url('/fonts/anybody-latin.woff2') format('woff2');
+}
+
+@theme {
+	--font-display: 'Anybody', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	/* Indigo and leaf green come from the group's logo, cane from the fields around the plant. */
+	--color-ink: #1c1d3d;
+	--color-ink-soft: #54566f;
+	--color-paper: #ffffff;
+	--color-indigo: #2e3192;
+	--color-indigo-deep: #23256f;
+	--color-leaf: #00a651;
+	--color-cane: #cfe3a4;
+	--color-cane-pale: #edf4de;
+
+	/* The vw caps keep long words on screen when the visitor enlarges their text. */
+	--text-display: clamp(min(2.75rem, 13vw), 7.3vw, 8.75rem);
+	--text-display--line-height: 1.02;
+	--text-title: clamp(min(2.25rem, 11vw), 5vw, 5.5rem);
+	--text-title--line-height: 1.04;
+	--text-item: clamp(min(1.5rem, 8vw), 2.3vw, 2.375rem);
+	--text-item--line-height: 1.12;
+	--text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+	--text-lead--line-height: 1.45;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		--ring: var(--color-ink);
+		background-color: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 720;
+		font-stretch: 79%;
+		word-spacing: 0.025em;
+		text-wrap: balance;
+	}
+
+	p,
+	dd {
+		text-wrap: pretty;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--ring);
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	.wrap {
+		width: 100%;
+		max-width: 100rem;
+		margin-inline: auto;
+		padding-inline: clamp(1.25rem, 4vw, 4rem);
+	}
+
+	/* Dark surfaces switch the focus ring so it stays visible. */
+	.on-dark {
+		--ring: #fff;
+		color: #fff;
+	}
+
+	.link {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+
+	.link:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	.figure {
+		font-family: var(--font-display);
+		font-weight: 720;
+		font-stretch: 79%;
+	}
+
+	/* A flat sack label with one folded corner. The corner opens a little on hover. */
+	.button {
+		--fill: var(--color-indigo);
+		--label: #fff;
+		--fold: 0.7em;
+		position: relative;
+		isolation: isolate;
+		display: inline-flex;
+		min-height: 3.25rem;
+		align-items: center;
+		justify-content: center;
+		padding: 0.75rem 1.75rem 0.75rem 1.5rem;
+		color: var(--label);
+		font-size: 1.0625rem;
+		font-weight: 600;
+		text-align: center;
+		cursor: pointer;
+	}
+
+	.button::before,
+	.button::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		transition:
+			clip-path 200ms ease-out,
+			width 200ms ease-out,
+			height 200ms ease-out;
+	}
+
+	.button::before {
+		inset: 0;
+		background: var(--fill);
+		clip-path: polygon(
+			0 0,
+			100% 0,
+			100% calc(100% - var(--fold)),
+			calc(100% - var(--fold)) 100%,
+			0 100%
+		);
+	}
+
+	.button::after {
+		right: 0;
+		bottom: 0;
+		width: var(--fold);
+		height: var(--fold);
+		background: color-mix(in srgb, var(--fill) 60%, var(--label));
+		clip-path: polygon(0 0, 100% 0, 0 100%);
+	}
+
+	.button:hover {
+		--fold: 1.1em;
+	}
+
+	.button:active {
+		--fold: 0.3em;
+	}
+
+	.button-light {
+		--fill: var(--color-cane);
+		--label: var(--color-ink);
+	}
+
+	@media (forced-colors: active) {
+		.button {
+			border: 1px solid;
+		}
+	}
+}
